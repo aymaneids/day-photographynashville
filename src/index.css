@@ -1,0 +1,167 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 99%;
+    --foreground: 265 4% 25%;
+
+    --card: 30 30% 99%;
+    --card-foreground: 265 4% 25%;
+
+    --popover: 30 30% 99%;
+    --popover-foreground: 265 4% 25%;
+
+    --primary: 265 4% 25%;
+    --primary-foreground: 30 30% 99%;
+
+    --secondary: 12 31% 91%;
+    --secondary-foreground: 265 4% 25%;
+
+    --muted: 12 31% 96%;
+    --muted-foreground: 265 4% 45%;
+
+    --accent: 12 31% 91%;
+    --accent-foreground: 265 4% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 30 30% 99%;
+
+    --border: 265 4% 90%;
+    --input: 265 4% 90%;
+    --ring: 265 4% 25%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 30 30% 99%;
+    --sidebar-foreground: 265 4% 25%;
+    --sidebar-primary: 265 4% 25%;
+    --sidebar-primary-foreground: 30 30% 99%;
+    --sidebar-accent: 12 31% 91%;
+    --sidebar-accent-foreground: 265 4% 25%;
+    --sidebar-border: 265 4% 90%;
+    --sidebar-ring: 265 4% 25%;
+  }
+
+  .dark {
+    /* We won't implement dark mode for now */
+    --background: 265 4% 25%;
+    --foreground: 30 30% 99%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans min-h-screen;
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom component classes */
+@layer components {
+  /* Content container */
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 max-w-7xl;
+  }
+
+  /* Page section */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-serif text-3xl md:text-4xl font-medium mb-6 text-center;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-charcoal px-6 py-3 text-sm font-medium text-offwhite transition-colors hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-charcoal focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-charcoal bg-transparent px-6 py-3 text-sm font-medium text-charcoal transition-colors hover:bg-charcoal/5 focus:outline-none focus:ring-2 focus:ring-charcoal focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-charcoal underline-offset-4 hover:underline transition-colors;
+  }
+
+  /* Card styles */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-md;
+  }
+
+  /* Image styles */
+  .img-fade {
+    @apply transition-opacity duration-700 ease-in-out;
+  }
+  
+  .img-blur-in {
+    @apply blur-sm transition-all duration-1000 ease-in-out;
+  }
+  
+  .img-blur-in.loaded {
+    @apply blur-0;
+  }
+
+  /* Page transitions */
+  .page-transition-enter {
+    @apply opacity-0;
+  }
+  
+  .page-transition-enter-active {
+    @apply opacity-100 transition-opacity duration-300;
+  }
+  
+  .page-transition-exit {
+    @apply opacity-100;
+  }
+  
+  .page-transition-exit-active {
+    @apply opacity-0 transition-opacity duration-300;
+  }
+  
+  /* Gallery grid */
+  .gallery-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6;
+  }
+  
+  /* Image hover effects */
+  .image-hover {
+    @apply overflow-hidden;
+  }
+  
+  .image-hover img {
+    @apply transition-transform duration-700 ease-in-out;
+  }
+  
+  .image-hover:hover img {
+    @apply scale-105;
+  }
+  
+  /* Subtle text animations */
+  .text-animate-on-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .text-animate-on-hover:hover {
+    @apply text-blush;
+  }
+}
